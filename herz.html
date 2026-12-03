@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Herz</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Shippori+Mincho:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--fg:#ececec;--mute:#8a8a8a;--line:rgba(255,255,255,.14);--card:rgba(10,10,10,.55);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050505;--fg:#ececec;--mute:#8a8a8a}}
+:root[data-theme="dark"]{--bg:#050505;--fg:#ececec;--mute:#8a8a8a}
+*{box-sizing:border-box;margin:0}
+html{height:100%}
+body{min-height:100%;background:var(--bg);color:var(--fg);font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;display:flex;align-items:center;justify-content:center;overflow-x:hidden;position:relative}
+.fog{position:fixed;inset:-20%;pointer-events:none;z-index:0}
+.fog i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);filter:blur(40px);animation:drift 26s ease-in-out infinite alternate}
+.fog i:nth-child(1){width:70vmax;height:40vmax;left:-10%;top:10%}
+.fog i:nth-child(2){width:60vmax;height:35vmax;right:-15%;top:40%;animation-duration:34s;animation-delay:-8s;opacity:.8}
+.fog i:nth-child(3){width:80vmax;height:30vmax;left:10%;bottom:-10%;animation-duration:40s;animation-delay:-15s;opacity:.6}
+@keyframes drift{from{transform:translate3d(-8%,0,0) scale(1)}to{transform:translate3d(12%,-6%,0) scale(1.25)}}
+body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.85) 100%)}
+main{position:relative;z-index:2;width:min(92vw,380px);padding:40px 28px 32px;text-align:center;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(6px);animation:rise 1.6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.jp{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-size:.8rem;letter-spacing:.5em;color:var(--mute);margin-bottom:10px}
+h1{font-weight:300;font-size:3.6rem;letter-spacing:.35em;padding-left:.35em;text-shadow:0 0 22px rgba(255,255,255,.35)}
+.tag{font-style:italic;font-weight:300;color:var(--mute);margin:10px 0 4px;font-size:1.1rem}
+.sub{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:.85rem;color:var(--mute);letter-spacing:.2em;margin-bottom:28px}
+.links{display:flex;flex-direction:column;gap:10px}
+.links a,.links button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border:1px solid var(--line);font-size:1.05rem;letter-spacing:.12em;color:var(--fg);transition:.35s}
+.links a:hover,.links button:hover,.links a:focus-visible,.links button:focus-visible{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5);text-shadow:0 0 12px rgba(255,255,255,.6)}
+.links small{color:var(--mute);font-size:.85rem;letter-spacing:.05em}
+.foot{margin-top:26px;font-size:.8rem;letter-spacing:.4em;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.fog i,main{animation:none}}
+</style>
+</head>
+<body>
+<div class="fog" aria-hidden="true"><i></i><i></i><i></i></div>
+<main>
+  <div class="jp">闇 ・ 霧</div>
+  <h1>HERZ</h1>
+  <p class="tag">lost in the fog, found in the dark.</p>
+  <p class="sub">霧の中で、静かに。</p>
+  <nav class="links">
+    <button id="dc" type="button"><span>Discord</span><small id="dcs">h.erz</small></button>
+    <a href="https://instagram.com/heru_key" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>@heru_key</small></a>
+    <a href="https://open.spotify.com/user/31ae2jsvxq66qo2l3lgyxw7o54uy" target="_blank" rel="noopener noreferrer"><span>Spotify</span><small>listen</small></a>
+  </nav>
+  <p class="foot">また会おう</p>
+</main>
+<script>
+(function(){
+  var b=document.getElementById('dc'),s=document.getElementById('dcs');
+  b.addEventListener('click',function(){
+    function done(t){s.textContent=t;setTimeout(function(){s.textContent='h.erz'},1600)}
+    try{navigator.clipboard.writeText('h.erz').then(function(){done('copied ✓')},function(){done('h.erz')})}
+    catch(e){done('h.erz')}
+  });
+})();
+</script>
+</body>
+</html>
